@@ -945,3 +945,24 @@ details[open]::details-content {
     opacity: 1;
   }
 }
+
+/* Header menu: each panel slides in from the side of the menu it replaced (see SiteHeader) */
+@keyframes panel-swap {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.panel-swap {
+  animation: panel-swap 0.36s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-swap {
+    animation: none;
+  }
+}
