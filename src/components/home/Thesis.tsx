@@ -16,7 +16,7 @@ const AUDIENCES = [
 export default function Thesis() {
   return (
     <section className="relative isolate">
-      <Container className="hero-grid relative pb-20 pt-10 sm:pb-24 sm:pt-16 lg:pb-32 lg:pt-20">
+      <Container className="hero-grid relative pb-14 pt-10 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
         {/* The AI Cover Compass, while it's new */}
         <Link
           href={PROMO.href}

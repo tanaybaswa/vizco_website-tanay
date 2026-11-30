@@ -5,6 +5,17 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/compass/card": ["./src/lib/compass/fonts/**/*", "./src/lib/compass/art/**/*"],
   },
+  // The AI insurability survey is one static file, public/survey.html, served at /survey.
+  // It is unlisted: not in the nav or the sitemap, and marked noindex here and in the file.
+  async rewrites() {
+    return [{ source: "/survey", destination: "/survey.html" }];
+  },
+  async headers() {
+    return ["/survey", "/survey.html"].map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }));
+  },
   async redirects() {
     return [
       {

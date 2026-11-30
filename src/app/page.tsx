@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { faqSchema, pageMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Thesis from "@/components/home/Thesis";
+import Affiliations from "@/components/home/Affiliations";
 import Backers from "@/components/home/Backers";
 import PolicyLine from "@/components/home/PolicyLine";
 import FinalCta from "@/components/FinalCta";
 import { Block, Container, Faq, Section, SectionHeader } from "@/components/ui";
 import Process from "@/components/Process";
 import RiskChanges from "@/components/RiskChanges";
-import ExposureGroups from "@/components/ExposureGroups";
+import RiskMap from "@/components/home/RiskMap";
 
 export const metadata: Metadata = pageMeta({
   title: "VizCo | AI Liability Insurance & Emerging Risk Broker",
@@ -54,11 +55,10 @@ export default function Home() {
     <main>
       <JsonLd data={faqSchema(FAQ)} />
       <Thesis />
+      <Affiliations />
       <PolicyLine />
 
-      <Block id="coverage" number="01" label="What we cover" title="How AI goes wrong.">
-        <ExposureGroups />
-      </Block>
+      <RiskMap />
 
       <Section id="process">
         <Container>
