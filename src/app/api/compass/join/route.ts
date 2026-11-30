@@ -2,6 +2,7 @@ import { COMPASS } from "@/content/compass";
 import { isArchetype, isRole } from "@/lib/compass/score";
 import { getStore } from "@/lib/compass/store";
 import { KEYS, isPid, json, overLimit, readJson, text } from "@/lib/compass/server";
+import { COMPASS_ENABLED } from "@/lib/flags";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * Kept in its own list; answers are never published with a name.
  */
 export async function POST(req: Request) {
+  if (!COMPASS_ENABLED) return new Response("Not found", { status: 404 });
   const body = await readJson(req);
   if (!body) return json({ error: "Bad request" }, { status: 400 });
 

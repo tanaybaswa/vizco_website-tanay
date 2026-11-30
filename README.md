@@ -85,6 +85,16 @@ The only expected hits are in `the-problem` (the 2017 UK cyber-risk precedent an
 - **When you edit the Compass:** changing a scored case or position changes what its votes mean, so bump `COMPASS.version` in `src/content/compass.ts`. Votes are stored per version.
 - **When you edit the-problem:** update `UPDATED` and `UPDATED_LABEL` at the top of the page. The visible "Updated" date and the article's `dateModified` both come from them.
 
+## The AI Cover Compass: on and off
+
+The Compass is behind a feature flag, `NEXT_PUBLIC_COMPASS_ENABLED`, and it's off unless that is `true` (see `src/lib/flags.ts`). Off, it has no nav, footer, strip or hero link, it's not in the sitemap, and `/compass` and its API answer 404; only the admin export stays up. To switch it on, set `NEXT_PUBLIC_COMPASS_ENABLED=true` in Vercel and redeploy (it's read at build time), and add its line back to `public/llms.txt`:
+
+```
+- [The AI Cover Compass](https://vizco.co/compass): a live poll for insurance professionals. Players make six calls on whether policies pay for real-world AI losses and take six positions on where AI cover should go, then see where they land on a map of the market. Results are published as an open report.
+```
+
+To play it locally: `NEXT_PUBLIC_COMPASS_ENABLED=true npm run dev`.
+
 ## The AI Cover Compass: storage
 
 Votes are kept in Redis through Upstash's REST API. In Vercel, add "Upstash for Redis" from the Marketplace (free) to this project; it sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Also set `COMPASS_SALT` (any random string) and `COMPASS_ADMIN_KEY` (for `GET /api/compass/export`). Without the database, local play uses an in-memory store, and production hides live numbers rather than show partial ones. To test locally with live numbers on a production build: `COMPASS_MEMORY_STORE=1 npm start`.

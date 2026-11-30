@@ -6,6 +6,7 @@ import CompassChart from "@/components/compass/CompassChart";
 import { Button, Container, Label } from "@/components/ui";
 import { ARCHETYPES, ARCHETYPE_ORDER, COMPASS, type ArchetypeId } from "@/content/compass";
 import { decodeCalls, parsePosition, type Position } from "@/lib/compass/score";
+import { COMPASS_ENABLED } from "@/lib/flags";
 import { pageMeta } from "@/lib/seo";
 
 /**
@@ -27,6 +28,7 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 async function read(params: Params, searchParams: Search) {
+  if (!COMPASS_ENABLED) return null;
   const [{ slug }, q] = await Promise.all([params, searchParams]);
   const a = ARCHETYPES[slug as ArchetypeId];
   if (!a) return null;
