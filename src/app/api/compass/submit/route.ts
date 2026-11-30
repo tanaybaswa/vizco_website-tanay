@@ -2,6 +2,7 @@ import { CASES, ITEMS, STANCES } from "@/content/compass";
 import { archetypeOf, cleanAnswers, isComplete, isRegion, isRole, positionOf } from "@/lib/compass/score";
 import { getStore, type Cmd } from "@/lib/compass/store";
 import { KEYS, MAX_DOTS, isPid, json, overLimit, readJson } from "@/lib/compass/server";
+import { COMPASS_ENABLED } from "@/lib/flags";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,7 @@ const MIN_MS = 25_000;
  * counts each player once, and keeps the raw run for the report.
  */
 export async function POST(req: Request) {
+  if (!COMPASS_ENABLED) return new Response("Not found", { status: 404 });
   const body = await readJson(req);
   if (!body) return json({ error: "Bad request" }, { status: 400 });
 

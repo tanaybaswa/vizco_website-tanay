@@ -1,3 +1,5 @@
+import { COMPASS_ENABLED } from "@/lib/flags";
+
 export const SITE_NAME = "VizCo";
 export const SITE_URL = "https://vizco.co";
 export const TAGLINE = "The AI & Emerging Risk Specialty Broker";
@@ -14,8 +16,11 @@ export type MenuKey = "enterprise" | "startups" | "coverage" | "insights" | "abo
 /** `also`: other pages that light up this item as the current section */
 export type NavItem = NavLink & { menu?: MenuKey; also?: string[] };
 
+/** Leaves out links to the AI Cover Compass while its flag is off (see src/lib/flags.ts). */
+const flagged = <T extends NavLink>(links: T[]): T[] => links.filter((l) => COMPASS_ENABLED || !l.href.startsWith("/compass"));
+
 /** Header navigation. The two audience pages lead, and the header draws a divider after them. */
-export const NAV: NavItem[] = [
+export const NAV: NavItem[] = flagged([
   { label: "For enterprises", href: "/enterprise", menu: "enterprise" },
   { label: "For startups", href: "/startups", menu: "startups" },
   { label: "AI Cover Compass", short: "Compass", href: "/compass", badge: "New" },
@@ -23,7 +28,7 @@ export const NAV: NavItem[] = [
   { label: "Emerging risk", href: "/emerging-risk" },
   { label: "Insights", href: "/insights", menu: "insights", also: ["/the-problem"] },
   { label: "About", href: "/about", menu: "about", also: ["/contact"] },
-];
+]);
 export const NAV_AUDIENCES = 2;
 
 /**
@@ -98,8 +103,8 @@ export const MENUS: Record<MenuKey, Menu> = {
 
 /**
  * The strip above the header. It promotes the AI Cover Compass everywhere except on the
- * Compass itself, where it falls back to the free coverage check. To retire the launch
- * promotion, point PROMO at the checker.
+ * Compass itself, where it falls back to the free coverage check. It also shows the check
+ * while the Compass flag is off. To retire the launch promotion, point PROMO at the checker.
  */
 export const PROMO = {
   href: "/compass",
@@ -128,7 +133,7 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
   },
   {
     title: "Company",
-    links: [
+    links: flagged([
       { label: "The problem", href: "/the-problem" },
       { label: "Insights", href: "/insights" },
       { label: "Emerging risk", href: "/emerging-risk" },
@@ -137,7 +142,7 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
       { label: "Contact", href: "/contact" },
       { label: "Privacy", href: "/privacy-policy" },
       { label: "Terms", href: "/terms-of-service" },
-    ],
+    ]),
   },
 ];
 

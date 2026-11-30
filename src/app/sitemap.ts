@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/content/site";
 import { INSIGHTS } from "@/content/insights";
+import { COMPASS_ENABLED } from "@/lib/flags";
 
 const UPDATED = new Date("2026-11-16");
 
@@ -12,7 +13,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "/startups", priority: 0.9, changeFrequency: "monthly" },
   { path: "/enterprise", priority: 0.9, changeFrequency: "monthly" },
   { path: "/emerging-risk", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/compass", priority: 0.8, changeFrequency: "weekly" },
+  ...(COMPASS_ENABLED ? [{ path: "/compass", priority: 0.8, changeFrequency: "weekly" as const }] : []),
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
   { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },

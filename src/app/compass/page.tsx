@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import Cite from "@/components/Cite";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
@@ -9,15 +10,19 @@ import StartButton from "@/components/compass/StartButton";
 import HideWhilePlaying from "@/components/compass/HideWhilePlaying";
 import { Block, Container, Faq } from "@/components/ui";
 import { ARCHETYPES, ARCHETYPE_ORDER, AXES, CASES, COMPASS, COMPASS_DISCLAIMER, STANCES } from "@/content/compass";
+import { COMPASS_ENABLED } from "@/lib/flags";
 import { breadcrumbSchema, faqSchema, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "The AI Cover Compass: where do you stand on AI cover?",
-  description:
-    "A live poll for insurance professionals. Six real AI losses, six hot takes, four minutes. Find out which of five AI cover types you are, then challenge a colleague.",
-  path: COMPASS.path,
-  image: { url: `${COMPASS.path}/opengraph-image`, alt: "The AI Cover Compass: where do you stand on AI cover?" },
-});
+export function generateMetadata(): Metadata {
+  if (!COMPASS_ENABLED) return {};
+  return pageMeta({
+    title: "The AI Cover Compass: where do you stand on AI cover?",
+    description:
+      "A live poll for insurance professionals. Six real AI losses, six hot takes, four minutes. Find out which of five AI cover types you are, then challenge a colleague.",
+    path: COMPASS.path,
+    image: { url: "/api/compass/og", alt: "The AI Cover Compass: where do you stand on AI cover?" },
+  });
+}
 
 const STEPS = [
   {
@@ -65,6 +70,8 @@ const FAQ = [
 ];
 
 export default function CompassPage() {
+  if (!COMPASS_ENABLED) notFound();
+
   return (
     <main>
       <JsonLd data={faqSchema(FAQ)} />

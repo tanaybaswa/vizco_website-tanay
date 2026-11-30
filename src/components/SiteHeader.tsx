@@ -22,6 +22,7 @@ import {
   type NavItem,
 } from "@/content/site";
 import { STAGE_EVENT } from "@/lib/compass/events";
+import { COMPASS_ENABLED } from "@/lib/flags";
 
 const STRIP = "2.25rem"; // announcement strip height (h-9)
 const PANEL_ID = "nav-panel";
@@ -213,8 +214,9 @@ export default function SiteHeader() {
           if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) show(null);
         }}
       >
-        {/* Announcement strip: the Compass while it's new, the free check on the Compass itself */}
-        {pathname.startsWith(PROMO.href) ? (
+        {/* Announcement strip: the Compass while it's new, the free check on the Compass itself
+            or while the Compass is switched off */}
+        {!COMPASS_ENABLED || pathname.startsWith(PROMO.href) ? (
           <a href={CHECKER_PROMO.href} target="_blank" rel="noopener noreferrer" className={STRIP_CLS}>
             <span aria-hidden className="signal-dot is-live !h-1.5 !w-1.5" />
             <StripText label={CHECKER_PROMO.label} more={CHECKER_PROMO.more} />
