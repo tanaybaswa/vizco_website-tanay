@@ -53,18 +53,24 @@ and everyone else gets the customer framing. Claude decides which from their sit
 - **If Claude fails** (no key, an error, a refusal), the page is still built from a plain
   template, using the company's own name and description.
 
-## To make it work on the live site (Vercel)
+## Live setup (done 1 Dec 2026)
 
-Two settings, both in the Vercel project `vizco-website-tanay`:
+The Vercel project `vizco-website-tanay` is set up, and `/for` works on
+vizco-website-tanay.vercel.app:
 
-1. **`ANTHROPIC_API_KEY`**: Settings, Environment Variables. Without it every page uses the
-   plain template.
-2. **Upstash Redis**: Storage, or the Marketplace, "Upstash for Redis" (free tier). It sets
-   `KV_REST_API_URL` and `KV_REST_API_TOKEN` itself, and the Compass uses the same database.
-   **Without it, pages live in one server's memory**, so a link can 404 when opened from
-   another instance or after a deploy. This one matters most.
+- **`ANTHROPIC_API_KEY`**, stored as a secret for Production and Preview. To change it (for example
+  after rotating it): Vercel, the project, Settings, Environment Variables, then redeploy. It
+  doesn't go in GitHub: Vercel builds from GitHub, but the running site reads its keys from Vercel.
+- **Upstash Redis**: a free database named `vizco-briefings`, in US East (iad1), connected to
+  Production, Preview and Development. It set `KV_REST_API_URL` and `KV_REST_API_TOKEN`, which the
+  briefings (and the Compass) use. Without it, pages would live in one server's memory and links
+  could 404.
 
-Then redeploy. Optional settings:
+Checked on the live site: a briefing builds in about 8 seconds; the link opens every time; a
+second person from the same company gets their own page instantly; Gmail is turned away; Corgi
+addresses open Corgi's page; unknown ids 404; the takedown script works.
+
+Optional settings:
 
 | Variable | Default | What it does |
 | --- | --- | --- |
@@ -75,9 +81,9 @@ Then redeploy. Optional settings:
 **Cost:** about $0.10 per new briefing in fast mode (about $0.05 without). Reused pages cost
 nothing.
 
-**To take a page down:** `npm run briefing:revoke -- <id>`, with the Redis variables in
-`.env.local`. A page id removes one person's page; a briefing id removes the briefing and every
-page that uses it.
+**To take a page down:** run `vercel env pull .env.local` (it brings down the Redis variables),
+then `npm run briefing:revoke -- <id>`. A page id removes one person's page; a briefing id removes
+the briefing and every page that uses it.
 
 ## How it works
 
@@ -102,7 +108,6 @@ disappear and the brand tiles behind them show instead.
 
 ## What's next
 
-- **Turn it on in production**: the two Vercel settings above.
 - **Rotate the keys pasted in chat**: the Anthropic, OpenAI, Azure and Gemini keys shared on
   1 Dec, and the Vizco key from before. Put the new Anthropic key straight into Vercel.
 - **A share preview**: an Open Graph image per briefing (their name and cover). Today the link
