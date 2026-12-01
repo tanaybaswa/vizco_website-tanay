@@ -26,7 +26,10 @@ export default function BriefingsEntry() {
               <Label live className="anim-in">
                 Briefings &middot; By invitation
               </Label>
-              <h1 className="wipe font-display t-h1 anim-in mt-7 text-balance text-cream" style={{ animationDelay: "60ms" }}>
+              <h1
+                className="wipe font-display t-h1 anim-in mt-7 text-balance text-cream [&_.block-mark]:inline-block [&_.block-mark]:leading-[1.08]"
+                style={{ animationDelay: "60ms" }}
+              >
                 Your <span className="block-mark">Vizco briefing.</span>
               </h1>
               <p className="t-lead anim-in mt-8 max-w-[34rem] text-pretty text-cream-muted" style={{ animationDelay: "140ms" }}>
