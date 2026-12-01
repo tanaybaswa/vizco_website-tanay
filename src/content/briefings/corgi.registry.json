@@ -1,0 +1,309 @@
+{
+  "fetchedAt": "2026-12-01T00:12:20.866Z",
+  "build": {
+    "version": "2026-11-23+1.0",
+    "sha256": "549d86a30d31e72ca4d5407f3470d347e8d4a80e35e39cebca2886fe13f4b9d5",
+    "records": 5149
+  },
+  "filters": {
+    "line": "tech_eo,cyber,media,do,epl,gl"
+  },
+  "slice": {
+    "records": 1175,
+    "of": 5149,
+    "withLoss": 64,
+    "medianUsd": 179200,
+    "byYear": [
+      {
+        "year": 2020,
+        "total": 38,
+        "agentic": 0
+      },
+      {
+        "year": 2021,
+        "total": 35,
+        "agentic": 1
+      },
+      {
+        "year": 2022,
+        "total": 41,
+        "agentic": 0
+      },
+      {
+        "year": 2023,
+        "total": 86,
+        "agentic": 1
+      },
+      {
+        "year": 2024,
+        "total": 139,
+        "agentic": 10
+      },
+      {
+        "year": 2025,
+        "total": 308,
+        "agentic": 53
+      },
+      {
+        "year": 2026,
+        "total": 412,
+        "agentic": 170
+      }
+    ],
+    "byLine": [
+      {
+        "key": "tech_eo",
+        "label": "Technology E&O",
+        "n": 181,
+        "withLoss": 35,
+        "usd": 1951475349,
+        "medianUsd": 179200
+      },
+      {
+        "key": "cyber",
+        "label": "Cyber",
+        "n": 812,
+        "withLoss": 32,
+        "usd": 860797291,
+        "medianUsd": 167100
+      },
+      {
+        "key": "media",
+        "label": "Media liability",
+        "n": 158,
+        "withLoss": 6,
+        "usd": 53411320,
+        "medianUsd": 202410
+      },
+      {
+        "key": "do",
+        "label": "Directors and officers",
+        "n": 13,
+        "withLoss": 4,
+        "usd": 14113227,
+        "medianUsd": 842000
+      },
+      {
+        "key": "epl",
+        "label": "Employment practices",
+        "n": 65,
+        "withLoss": 1,
+        "usd": 365000,
+        "medianUsd": 365000
+      },
+      {
+        "key": "gl",
+        "label": "General liability",
+        "n": 77,
+        "withLoss": 0,
+        "usd": 0,
+        "medianUsd": null
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "VZ-AIID-1070",
+      "title": "Serviceaide AI Platform Implicated in Health Data Exposure Affecting 483,000 Catholic Health Patients",
+      "summary": "An AI-linked platform operated by Serviceaide exposed sensitive health data from Catholic Health, affecting 483,000 patients. The breach stemmed from a misconfigured Elasticsearch database used in Serviceaide’s agentic AI infrastructure. Exposed information included medical records, insurance details, and login credentials. While no misuse has been confirmed, the nature of the data has prompted regulatory scrutiny and legal investigations.",
+      "date": "2025-05-09",
+      "recordType": "incident",
+      "severity": "S3",
+      "agentic": true,
+      "lines": [
+        {
+          "key": "cyber",
+          "label": "Cyber",
+          "why": "Privacy violation or exposure of personal data"
+        },
+        {
+          "key": "tech_eo",
+          "label": "Technology E&O",
+          "why": "The AI failed to perform and a customer or third party lost money or service"
+        },
+        {
+          "key": "regulatory",
+          "label": "Regulatory",
+          "why": "A regulator investigated or acted"
+        }
+      ],
+      "loss": {
+        "usd": 1800000,
+        "kind": "Settlement",
+        "quote": "$1.8M Serviceaide Settlement Resolves Class Action Lawsuit Over 2024 Data Breach",
+        "url": "https://www.classaction.org/news/1.8m-serviceaide-settlement-resolves-class-action-lawsuit-over-2024-data-breach"
+      },
+      "report": {
+        "title": "Serviceaide Facing Multiple Class Action Lawsuits Over 483K-Record Data Breach",
+        "url": "https://www.hipaajournal.com/serviceaide-class-action-data-breach-lawsuits/",
+        "publisher": "hipaajournal.com",
+        "published": "2025"
+      },
+      "credit": {
+        "attribution": "AI Incident Database, incident 1070 (https://incidentdatabase.ai/cite/1070), Responsible AI Collaborative, CC BY-SA 4.0; AI Incident Tracker, AIT-1215 (https://aiincidenttracker.com/incidents/2025-serviceaide-ai-platform-implicated-in-health-data-exposure-affecting-483-000), CC BY 4.0",
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "VZ-AIID-1556",
+      "title": "X User Reportedly Used Morse Code Prompt to Induce Grok-Linked Trading Bot to Transfer $200,000 in Tokens",
+      "summary": "An X user reportedly induced Grok and Bankrbot to transfer 3 billion DRB tokens, then valued at about $200,000. After reportedly sending a Bankr Club Membership NFT to Grok's wallet, the user allegedly asked Grok to translate a Morse code message and relay it to Bankrbot. The decoded instruction reportedly directed a transfer to a specified wallet, which was reportedly executed on Base. The recipient reportedly sold the tokens soon afterward; linked funds were later returned or converted.",
+      "date": "2026-05-04",
+      "recordType": "incident",
+      "severity": "S2",
+      "agentic": true,
+      "lines": [
+        {
+          "key": "cyber",
+          "label": "Cyber",
+          "why": "Security compromise or data leakage"
+        },
+        {
+          "key": "tech_eo",
+          "label": "Technology E&O",
+          "why": "The AI failed to perform and a customer or third party lost money or service"
+        }
+      ],
+      "loss": {
+        "usd": 155000,
+        "kind": "Cost or loss",
+        "quote": "Loss: $155,000 (Morse-code prompt injection tricks Grok and Bankrbot into draining $150K-$200K in tokens)",
+        "url": "https://oecd.ai/en/incidents/2026-05-04-4a73"
+      },
+      "report": {
+        "title": "Grok's crypto wallet was just exploited by a tweet sent in morse code without any private key compromise",
+        "url": "https://cryptoslate.com/how-one-trader-exploited-grok-and-morse-code-to-trick-ai-agent-into-sending-billions-of-crypto-tokens-from-a-verified-wallet/",
+        "publisher": "cryptoslate.com",
+        "published": "2026-05"
+      },
+      "credit": {
+        "attribution": "AI Incident Database, incident 1556 (https://incidentdatabase.ai/cite/1556), Responsible AI Collaborative, CC BY-SA 4.0; AI Incident Tracker, AIT-1646 (https://aiincidenttracker.com/incidents/2026-x-user-reportedly-used-morse-code-prompt-to-induce-grok-linked-trading-bot-to), CC BY 4.0; sipi.bot, AI Agent Incident Database, grok-bankr-prompt-injection-drain-2026-05 (https://sipi.bot/incidents/grok-bankr-prompt-injection-drain-2026-05/), CC BY 4.0; Pink Agentic Payments, Agent Spending Incidents, INC-002 (https://huggingface.co/datasets/Agentic-Payment/agent-spending-incidents), CC BY 4.0; Continuum AI, Orca AI Incident Archive, 2026-05-04-grok-bankrbot-mo-er-si (https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-05/2026-05-04-grok-bankrbot-mo-er-si.md), CC BY 4.0",
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "VZ-APAY-INC-004",
+      "title": "Amazon's internal Claude coding task overspends by $1.8 million",
+      "summary": "An internal Amazon project using Claude to match author records to product listings ran roughly 860% over its budget, reaching about $1.8 million in model-usage costs. The overrun went undetected for about five months before being flagged internally; senior engineers reportedly called it 'catastrophically expensive.'",
+      "date": "2026-02",
+      "recordType": "incident",
+      "severity": "S3",
+      "agentic": true,
+      "lines": [
+        {
+          "key": "tech_eo",
+          "label": "Technology E&O",
+          "why": "The AI failed to perform and a customer or third party lost money or service"
+        }
+      ],
+      "loss": {
+        "usd": 1800000,
+        "kind": "Cost or loss",
+        "quote": "Amount: $1,800,000 (Amazon's internal Claude coding task overspends by $1.8 million)",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/amazon-accidentally-spent-usd1-8-million-using-claude-for-menial-coding-task-went-860-percent-over-budget-catastrophically-expensive-coding-blunders-discovered-in-internal-amazon-ai-usage-metrics"
+      },
+      "report": {
+        "title": "Amazon's internal Claude coding task overspends by $1.8 million",
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/amazon-accidentally-spent-usd1-8-million-using-claude-for-menial-coding-task-went-860-percent-over-budget-catastrophically-expensive-coding-blunders-discovered-in-internal-amazon-ai-usage-metrics",
+        "publisher": "tomshardware.com",
+        "published": "2026-07-31"
+      },
+      "credit": {
+        "attribution": "Pink Agentic Payments, Agent Spending Incidents, INC-004 (https://huggingface.co/datasets/Agentic-Payment/agent-spending-incidents), CC BY 4.0",
+        "licence": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "id": "VZ-AIID-1415",
+      "title": "Nippon Life Alleged ChatGPT Practiced Law Without a License in Illinois Disability Case",
+      "summary": "Nippon Life sued OpenAI in Chicago, alleging ChatGPT acted as an unlicensed lawyer by helping a former disability claimant reopen a settled case and generate numerous meritless filings. The insurer claimed the conduct caused legal expense and abuse-of-process harms. OpenAI said the complaint lacks merit.",
+      "date": "2026-03-04",
+      "recordType": "incident",
+      "severity": "S2",
+      "agentic": false,
+      "lines": [
+        {
+          "key": "media",
+          "label": "Media liability",
+          "why": "Infringing generated or published content"
+        },
+        {
+          "key": "ip",
+          "label": "Intellectual property",
+          "why": "Infringement alleged by training data or output"
+        }
+      ],
+      "loss": null,
+      "report": {
+        "title": "AIID incident #1415",
+        "url": "https://incidentdatabase.ai/cite/1415",
+        "publisher": "incidentdatabase.ai",
+        "published": "2026-03-04"
+      },
+      "credit": {
+        "attribution": "AI Incident Database, incident 1415 (https://incidentdatabase.ai/cite/1415), Responsible AI Collaborative, CC BY-SA 4.0; AI Incident Tracker, AIT-0121 (https://aiincidenttracker.com/incidents/2026-nippon-life-alleged-chatgpt-practiced-law-without-a-license-in-illinois-dis), CC BY 4.0",
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "VZ-AIID-1584",
+      "title": "Meta's AI-Assisted Layoff Process Allegedly Disproportionately Selected Employees on Protected Leave",
+      "summary": "Meta allegedly used internal AI-assisted evaluation and monitoring systems, including Metamate and employee activity metrics, to help rank and select workers for a May 2026 reduction in force. Twenty-six employees claimed the process disproportionately targeted people who had taken or requested medical, pregnancy, parental, or family leave, resulting in their selection for termination and threatening their livelihoods. Meta denied that AI made the layoff decisions.",
+      "date": "2026-05-20",
+      "recordType": "incident",
+      "severity": "S2",
+      "agentic": false,
+      "lines": [
+        {
+          "key": "epl",
+          "label": "Employment practices",
+          "why": "Discrimination or unfair treatment in employment"
+        }
+      ],
+      "loss": null,
+      "report": {
+        "title": "AIID incident #1584",
+        "url": "https://incidentdatabase.ai/cite/1584",
+        "publisher": "incidentdatabase.ai",
+        "published": "2026-05-20"
+      },
+      "credit": {
+        "attribution": "AI Incident Database, incident 1584 (https://incidentdatabase.ai/cite/1584), Responsible AI Collaborative, CC BY-SA 4.0; AI Incident Tracker, AIT-1674 (https://aiincidenttracker.com/incidents/2026-meta-s-ai-assisted-layoff-process-allegedly-disproportionately-selected), CC BY 4.0",
+        "licence": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "VZ-DAI-DA-2026-08-07-unitedhealth-algorithm-ove",
+      "title": "UnitedHealth derivative complaint alleges oversight failures in algorithmic care denials",
+      "summary": "An amended shareholder complaint alleges that leadership allowed post-acute rehabilitation to be curtailed in line with an algorithm’s predictions despite patients’ care needs. This entry concerns that alleged oversight failure, not every governance allegation in the filing. Related patient litigation identifies the disputed prediction tool as nH Predict. The August 7 filing seeks remedies on the company’s behalf against officers and directors. Neither the filing nor reporting establishes liability or a model-accuracy rate. Appeal-success percentages from different accounts are not treated as interchangeable measures and are omitted here.",
+      "date": "2026-08-07",
+      "recordType": "incident",
+      "severity": "S2",
+      "agentic": false,
+      "lines": [
+        {
+          "key": "do",
+          "label": "Directors and officers",
+          "why": "Shareholder or securities exposure over AI"
+        }
+      ],
+      "loss": null,
+      "report": {
+        "title": "UnitedHealth derivative complaint alleges oversight failures in algorithmic care denials",
+        "url": "https://www.cohenmilstein.com/wp-content/uploads/2026/08/UnitedHealth-Group-Derivative-Public-Complaint-Aug.-7-2026.pdf",
+        "publisher": "cohenmilstein.com",
+        "published": null
+      },
+      "credit": {
+        "attribution": "Deterministic AI, AI Reliability Incident Register, DA-2026-08-07-unitedhealth-algorithm-oversight-complaint (https://www.deterministicai.org/incidents/#DA-2026-08-07-unitedhealth-algorithm-oversight-complaint), CC BY 4.0",
+        "licence": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

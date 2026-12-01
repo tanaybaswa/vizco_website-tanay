@@ -11,8 +11,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/survey", destination: "/survey.html" }];
   },
+  // Briefings (/for) are private pages for one organization each: never indexed.
   async headers() {
-    return ["/survey", "/survey.html"].map((source) => ({
+    return ["/survey", "/survey.html", "/for", "/for/:path*", "/api/for/:path*"].map((source) => ({
       source,
       headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
     }));
