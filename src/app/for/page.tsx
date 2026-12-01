@@ -33,8 +33,7 @@ export default function BriefingsEntry() {
                 Your Vizco briefing, <span className="block-mark">in seconds.</span>
               </h1>
               <p className="t-lead anim-in mt-8 max-w-[34rem] text-pretty text-cream-muted" style={{ animationDelay: "140ms" }}>
-                Enter your work email. We&apos;ll read your company&apos;s website and build a private briefing made for you, while you
-                watch.
+                Enter your work email. We&apos;ll build a private briefing made for you and your company, in about ten seconds.
               </p>
               <div className="anim-in" style={{ animationDelay: "220ms" }}>
                 <EmailGate />

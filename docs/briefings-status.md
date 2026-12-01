@@ -13,9 +13,9 @@ A pre-sales tool, not research: a few pages, the brand, one model call.
 
 ### What the reader sees
 
-1. **The progress screen** on `/for`. Each step shows as it really happens: reading the site, their
-   logo and pictures appearing, the registry match, then the headline and scenarios as Claude
-   writes them. Then it opens the page.
+1. **A loading card** on `/for`: a spinner, a progress bar and one plain line at a time ("Building
+   your briefing", "Seeing where Vizco can help", "Assessing your options"), moved on by the
+   real build. No internals are shown. Then it opens the page.
 2. **The page** at `/for/<random id>`, in their brand colour:
    - a cover: a wall of their own site's pictures, with "Ramp AI cover, arranged by Vizco";
    - a headline with their name: "Jane, make Ramp's AI agents as insurable as its corporate cards.";
@@ -96,7 +96,8 @@ the briefing and every page that uses it.
 3. **Takes the registry slice** (`pools.ts`): the reviewed snapshot for the six lines most
    companies buy, and its six cases. Claude picks two of them.
 4. **Writes** (`write.ts`): one Claude call with structured output (the schema in `copy.ts`),
-   streamed, so the headline and scenarios show on the progress screen as they're written.
+   streamed. The server still reports the draft headline and scenarios as they're written; the
+   loading card doesn't show them.
 5. **Checks** (`copy.ts`): drops facts that cite pages we didn't read, and cases or reads we
    didn't offer. It also strips links and markup and fixes lengths, and fills any gap from the
    template.
