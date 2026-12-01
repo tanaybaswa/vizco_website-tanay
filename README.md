@@ -40,6 +40,7 @@ npm run build      # production build
 | `src/lib/seo.ts`, `src/components/JsonLd.tsx` | Per-page metadata helper and structured data |
 | `public/llms.txt` | Plain-text summary for AI answer engines |
 | `public/survey.html`, served at `/survey` | The AI Insurability Survey 2026. One self-contained file, generated in the separate survey project (`build_survey_assets.py`); replace the whole file, don't edit it by hand. Unlisted: no nav link, not in the sitemap or `llms.txt`, noindex in the file and in `next.config.ts`. It is a research survey for the insurance market, so it names policy types and asks about premiums; the content rules below are for the site's own copy and do not apply to it |
+| `src/content/briefings/`, `src/components/briefing/`, `/for` | Briefings: private pages made for one partner or client each, at `/for/<random id>`, with `/for` as the email way in. Unlisted and noindex. See "Briefings" below and `docs/briefings.md` |
 | `public/investors/` | Investor logos (black on transparent) |
 | `src/content/affiliations.ts`, `public/affiliations/` | The logo band under the home hero ("Expertise from"): where the team and advisors studied and worked, and our investors. See `docs/affiliations.md` before adding one |
 | `docs/` | How the hero portrait (`hero-portrait.md`), the favicon (`favicon.md`) and the affiliation logos (`affiliations.md`) were made, and how to rebuild them, and the AI Cover Compass plan, including how its art was made (`ai-cover-compass.md`) |
@@ -84,6 +85,31 @@ The only expected hits are in `the-problem` (the 2017 UK cyber-risk precedent an
 - **When you add an insight:** add it to `src/content/insights.ts` (it then appears on /insights, in related posts and in the sitemap automatically), create `src/app/insights/<slug>/page.tsx` using `<Article>` and `<Cite s="...">`, add any new source to `src/content/sources.ts`, and add a line to `public/llms.txt`. Every claim needs a source beside it.
 - **When you edit the Compass:** changing a scored case or position changes what its votes mean, so bump `COMPASS.version` in `src/content/compass.ts`. Votes are stored per version.
 - **When you edit the-problem:** update `UPDATED` and `UPDATED_LABEL` at the top of the page. The visible "Updated" date and the article's `dateModified` both come from them.
+
+## Briefings
+
+A briefing is a private page made for one organization, partner or client, at `/for/<id>`. The id is
+random; the page is never linked, never indexed and not in the sitemap or `llms.txt`. People reach
+it from the link we send, or by entering their work email at `/for`. The design is in
+`docs/briefings.md`.
+
+To add one:
+
+1. Copy `src/content/briefings/corgi.ts` to `<slug>.ts` and rewrite it. Give it a new random `id`
+   (`node -e "console.log(require('crypto').randomBytes(9).toString('base64url'))"`), the email
+   domains that should open it, and the registry filters and case ids that matter to them. Every
+   fact needs a source; the sample is illustrative and is labeled so on the page.
+2. Put a personal Vizco API key in `.env.local` as `VIZCO_API_KEY`, then run
+   `npm run briefing:registry -- <slug>`. It writes `<slug>.registry.json`: the figures and the
+   featured records, with their sources and credits. Read the diff before committing it.
+3. List the briefing in `src/content/briefings/index.ts`. The build checks the snapshot and fails
+   on a missing case, a reused id or a domain claimed twice.
+4. `npm test`, then build, open `/for/<id>`, and send the link.
+
+The content rules above are for the site's public copy. A briefing is a private page for one
+organization, like the survey, so it may name that organization and, for an insurer, the lines it
+writes, and quote reported losses from the registry with their source. It still never shows prices
+or premiums, guarantees or competitor comparisons, and every claim is cited.
 
 ## The AI Cover Compass: on and off
 
