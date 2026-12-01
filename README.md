@@ -91,7 +91,7 @@ The only expected hits are in `the-problem` (the 2017 UK cyber-risk precedent an
 A briefing is a private page made for one organization, partner or client, at `/for/<id>`. The id is
 random; the page is never linked, never indexed and not in the sitemap or `llms.txt`. People reach
 it from the link we send, or by entering their work email at `/for`. The design is in
-`docs/briefings.md`.
+`docs/briefings.md`, and where it stands, with what's next, in `docs/briefings-status.md`.
 
 To add one:
 

@@ -1,5 +1,8 @@
 # Briefing pages: design
 
+> **Read `docs/briefings-status.md` first.** It records where this stands and supersedes the
+> choice of approach below: briefings should be generated for any domain, not only prepared by hand.
+
 Approved in chat, 30 Nov 2026. First page: Corgi (Isaak, isaak@trycorgi.com), an insurer partner.
 The same design has to work for any partner or customer, so nothing in it is specific to insurers.
 
