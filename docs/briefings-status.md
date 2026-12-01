@@ -1,92 +1,131 @@
-# Briefings: where this stands, and what's next
+# Briefings: where this stands
 
-Note of 30 Nov 2026. Read this before picking the work up. The original design is in
-`docs/briefings.md`; this note supersedes its choice of approach.
+Note of 1 Dec 2026, replacing the note of 30 Nov. The original design is in `docs/briefings.md`;
+this note supersedes its choice of hand-prepared pages.
 
-## The goal
+## What we built
 
-A Giga-style personalized page (reference: giga.ai/tailored/p/BcyxvALO). Someone enters a work
-email, for **any** domain, Vizco researches the company on the spot, and they get a persistent,
-shareable page made for them, with a way to book a call. Partners first (Corgi, through Isaak),
-but it has to work for customers too.
+**Instant briefings (alpha).** Anyone types a work email at `/for`. While they watch, we read their
+company's website, and Claude writes a private page made for them. It takes about 10 seconds. They
+get a link to share with their team and a "Book 30 minutes" button.
 
-## What exists
+A pre-sales tool, not research: a few pages, the brand, one model call.
 
-Live on `main`, at `/for` and `/for/<id>`:
+### What the reader sees
 
-- **The page.** One design that renders any briefing: co-branded hero ("Vizco × Corgi, prepared
-  for Isaak") with "Talk to us" (the booking calendar) and "Send to your team"; cited facts about
-  the company; the registry slice that matters to them (by year with AI-agent incidents
-  highlighted, by line, six featured cases with reported losses, sources and dataset credits); how
-  we'd work together; an interactive sample, labeled as illustrative; questions; a closing call to
-  action. Responsive, keyboard accessible, `noindex`, not in the sitemap, `llms.txt` or nav.
-- **The format.** `src/content/briefings/types.ts`. Every page is this structured data, so a
-  generator can produce it for any company. It is audience-neutral (partner or customer).
-- **Registry data.** `scripts/briefing-registry.ts` pulls figures and cases from the Vizco AI
-  Incident and Loss Registry into a reviewed snapshot (`<slug>.registry.json`). Real, cited data,
-  not generated copy. For Corgi: 1,175 reported incidents and court decisions on its lines;
-  AI-agent incidents from 10 in 2024 to 170 so far in 2026.
-- **One briefing: Corgi** (`/for/MTWaNWdPkFaq`), written by hand from public sources.
-- **The way in.** `/for` takes a work email and looks the domain up on the server
-  (`/api/for/enter`), rate limited, nothing stored.
-- **Tests.** `npm test`: email matching, lookalike domains, the rate limit, snapshot checks.
+1. **The progress screen** on `/for`. Each step shows as it really happens: reading the site, their
+   logo and pictures appearing, the registry match, then the headline and scenarios as Claude
+   writes them. Then it opens the page.
+2. **The page** at `/for/<random id>`, in their brand colour:
+   - a cover: a wall of their own site's pictures, with "Ramp AI cover, arranged by Vizco";
+   - a headline with their name: "Jane, make Ramp's AI agents as insurable as its corporate cards.";
+   - "What we read on ramp.com": three facts, each linked to the page it came from;
+   - **Where it could go wrong**: three scenarios specific to their product. Click one to open its
+     incident file: what happens, who claims, which policy it lands on, what today's cover tends
+     to do, and what Vizco does;
+   - **The record**: real figures from the AI Incident and Loss Registry, and two real cases
+     picked for them, with why each matters to them;
+   - **How we'd work with them**: our five steps (Assess, Mitigate, Place, Monitor, Report), each
+     written about them;
+   - **Picked for them**: three Vizco reads, and a closing call to action.
 
-## What's wrong with it
+Insurers, MGAs and brokers get the partner framing ("Coalition AI evidence, powered by Vizco"),
+and everyone else gets the customer framing. Claude decides which from their site.
 
-- **It isn't the Giga experience.** Only prepared briefings open. Every other domain gets "We
-  don't have a briefing for <domain> yet". The core interaction, type any domain and get a page,
-  is missing. The design chose hand-prepared pages (approach 1 in `docs/briefings.md`); that was
-  the wrong call for what we want.
-- **Corgi's content is hand-written.** It reads well, but it doesn't scale.
-- **The rate limit is in memory**, so it holds per server instance only.
+### Rules it follows
 
-## Next: generate a briefing for any domain
+- **Work emails only.** Gmail, Outlook, iCloud and other personal providers are turned away.
+- **No verification (alpha).** We don't check that the address exists or belongs to whoever typed
+  it, so you can test with any domain: `you@stripe.com` builds Stripe's page.
+- **First name from the email.** `jane.doe@` greets Jane. Initials (`jsmith@`) and role addresses
+  (`sales@`) get no name. We keep the first name, not the address.
+- **Hand-written pages win.** A Corgi email still opens Corgi's hand-written briefing.
+- **Reuse.** A second person from the same company within 30 days gets their own page, with their
+  own name, on the same research. It opens instantly.
+- **Honest content.** Every fact must cite a page we read; anything else is dropped. Cases and reads
+  can only come from lists we provide. Scenarios are labeled illustrative, and the footer says the
+  page was "prepared automatically from public information", with the pages we read.
+- **Safe fetching.** Public addresses only, checked on the address we actually connect to, so
+  private networks and cloud metadata are blocked, including through redirects. Limits on time,
+  size and redirects. Site text is treated as data, never as instructions to the model.
+- **Limits.** 20 tries per IP per 10 minutes, 6 new builds per IP per 10 minutes, and 300 new
+  builds a day overall (`BRIEFING_DAILY_CAP`).
+- **If Claude fails** (no key, an error, a refusal), the page is still built from a plain
+  template, using the company's own name and description.
 
-Keep the page and the format; add the engine that fills it.
+## To make it work on the live site (Vercel)
 
-1. **Start.** `/for` accepts any work email and starts a job (`POST /api/for/start`), returning a
-   job id at once. The page moves straight into a progress screen.
-2. **Show the real work.** Progress reflects the job's actual steps, not a timer: reading their
-   site, working out what they do, matching registry incidents, writing the briefing.
-3. **Research.** Fetch the homepage and a few key pages (about, product, AI, trust or security),
-   with hard limits on pages, size, time and redirects, public addresses only (no private networks
-   or cloud metadata, checked after DNS resolution). Treat everything fetched as data, never as
-   instructions.
-4. **Registry.** From what we found, choose the industries, AI system types and, for an insurer,
-   the lines, using the registry's own taxonomy; fetch the figures and candidate cases.
-5. **Write.** Claude fills in the briefing format as structured output. It infers the audience
-   (an insurer or broker gets the partner framing, a company using AI gets the customer one). Then
-   validate: every fact cites a page we fetched, every case id came back from the registry, every
-   required field is there. Mark what's found versus inferred, and label the page "prepared
-   automatically from public information on <date>".
-6. **Save and reuse.** Store by domain with a random page id (Upstash Redis, as the Compass uses).
-   A second person from the same company reuses the research. Hand-written briefings like Corgi's
-   take precedence. Pages can be revoked.
-7. **Render.** `/for/[id]` serves generated ids dynamically; the hand-written ones stay static.
+Two settings, both in the Vercel project `vizco-website-tanay`:
 
-After that: contextual chat on the page, view and booking tracking, and a better share preview.
+1. **`ANTHROPIC_API_KEY`**: Settings, Environment Variables. Without it every page uses the
+   plain template.
+2. **Upstash Redis**: Storage, or the Marketplace, "Upstash for Redis" (free tier). It sets
+   `KV_REST_API_URL` and `KV_REST_API_TOKEN` itself, and the Compass uses the same database.
+   **Without it, pages live in one server's memory**, so a link can 404 when opened from
+   another instance or after a deploy. This one matters most.
 
-## What's needed to build it
+Then redeploy. Optional settings:
 
-- An Anthropic API key for the writing step, unless Vizco's own model setup should be used.
-- A Vizco API key set in Vercel, so the live site can query the registry. Use a new one: the
-  current key was pasted in a chat and should be rotated.
-- Upstash Redis connected to this Vercel project.
-- A decision: generate for any email, or work emails only (blocking Gmail and similar)?
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `BRIEFING_MODEL` | `claude-opus-5-5` | The model that writes the page |
+| `BRIEFING_FAST` | on | Fast mode: about 7 seconds to write instead of about 18. Set `0` to turn it off and halve the model cost |
+| `BRIEFING_DAILY_CAP` | `300` | New briefings per day, across everyone |
 
-## Also open
+**Cost:** about $0.10 per new briefing in fast mode (about $0.05 without). Reused pages cost
+nothing.
 
-- Briefings are exempt from the site's public copy rules (they name the partner, its lines and
-  reported losses), like `/survey`. Confirm that's right.
-- Corgi's four facts come from press and Corgi's own site. Check them before sending the link.
+**To take a page down:** `npm run briefing:revoke -- <id>`, with the Redis variables in
+`.env.local`. A page id removes one person's page; a briefing id removes the briefing and every
+page that uses it.
+
+## How it works
+
+`POST /api/for/start` streams progress events (one JSON object per line) while it:
+
+1. **Reads the site** (`read.ts`, `net.ts`, `parse.ts`): the homepage, then up to three pages on
+   what they do (about, product, AI, security, customers), all at once. Usually 1 to 3 seconds.
+2. **Finds the brand** (same files, plus `color.ts`): name, icon, a brand colour from the site's
+   theme or CSS, and up to 10 pictures, each checked to be a real, large enough image.
+3. **Takes the registry slice** (`pools.ts`): the reviewed snapshot for the six lines most
+   companies buy, and its six cases. Claude picks two of them.
+4. **Writes** (`write.ts`): one Claude call with structured output (the schema in `copy.ts`),
+   streamed, so the headline and scenarios show on the progress screen as they're written.
+5. **Checks** (`copy.ts`): drops facts that cite pages we didn't read, and cases or reads we
+   didn't offer. It also strips links and markup and fixes lengths, and fills any gap from the
+   template.
+6. **Saves** (`store.ts`) and returns the page address.
+
+The whole briefing is stored as one record, so a page reads the same next month whatever happens
+to the site, the snapshot or the model. Pictures load from the company's own site; any that fail
+disappear and the brand tiles behind them show instead.
+
+## What's next
+
+- **Turn it on in production**: the two Vercel settings above.
+- **Rotate the keys pasted in chat**: the Anthropic, OpenAI, Azure and Gemini keys shared on
+  1 Dec, and the Vizco key from before. Put the new Anthropic key straight into Vercel.
+- **A share preview**: an Open Graph image per briefing (their name and cover). Today the link
+  shows Vizco's default card.
+- **Know who looked**: page views, "Book 30 minutes" clicks and shares, sent somewhere we watch
+  (Slack, or the CRM). It's the main reason to have the tool.
+- **Per-industry registry figures.** Today every page shows the same six-line slice. With a Vizco
+  API key in Vercel, the figures could match the company's industry and AI.
+- **Verification, after the alpha**: email the link rather than opening it, if we want proof the
+  person works there.
+- **Chat on the page**, about their own briefing.
+- Confirm briefings may stay exempt from the site's public copy rules (they name the company, its
+  products and reported losses), as `/survey` is.
+- Corgi's four hand-written facts come from press and Corgi's site. Check them before sending
+  Isaak the link.
 
 ## Where things are
 
-- Format: `src/content/briefings/types.ts`; briefings: `src/content/briefings/`
-- Page: `src/app/for/[id]/page.tsx`, `src/components/briefing/`
-- Way in: `src/app/for/page.tsx`, `src/app/api/for/enter/route.ts`
-- Logic and tests: `src/lib/briefings/`
-- Registry snapshot script: `scripts/briefing-registry.ts` (`npm run briefing:registry -- <slug>`)
+- Engine: `src/lib/briefings/instant/` (tests in `instant.test.ts`)
+- Way in: `src/app/for/page.tsx`, `src/components/briefing/EmailGate.tsx`, `src/app/api/for/start/route.ts`
+- Instant page: `src/components/briefing/instant/`; route `src/app/for/[id]/page.tsx` serves both kinds
+- Hand-written briefings: `src/content/briefings/`, `src/components/briefing/`
+- Registry snapshot: `src/content/briefings/corgi.registry.json`, refreshed with `npm run briefing:registry -- corgi`
 - Hosting: this fork deploys from `main` to the Vercel project `vizco-website-tanay`
   (production: vizco-website-tanay.vercel.app). CK-Cog/VizCo_Website is the upstream; we don't
   push there.

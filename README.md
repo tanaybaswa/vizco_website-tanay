@@ -40,7 +40,7 @@ npm run build      # production build
 | `src/lib/seo.ts`, `src/components/JsonLd.tsx` | Per-page metadata helper and structured data |
 | `public/llms.txt` | Plain-text summary for AI answer engines |
 | `public/survey.html`, served at `/survey` | The AI Insurability Survey 2026. One self-contained file, generated in the separate survey project (`build_survey_assets.py`); replace the whole file, don't edit it by hand. Unlisted: no nav link, not in the sitemap or `llms.txt`, noindex in the file and in `next.config.ts`. It is a research survey for the insurance market, so it names policy types and asks about premiums; the content rules below are for the site's own copy and do not apply to it |
-| `src/content/briefings/`, `src/components/briefing/`, `/for` | Briefings: private pages made for one partner or client each, at `/for/<random id>`, with `/for` as the email way in. Unlisted and noindex. See "Briefings" below and `docs/briefings.md` |
+| `src/content/briefings/`, `src/components/briefing/`, `src/lib/briefings/instant/`, `/for` | Briefings: private pages made for one company each, at `/for/<random id>`. At `/for`, any work email gets one built from the company's website in seconds. Unlisted and noindex. See "Briefings" below and `docs/briefings-status.md` |
 | `public/investors/` | Investor logos (black on transparent) |
 | `src/content/affiliations.ts`, `public/affiliations/` | The logo band under the home hero ("Expertise from"): where the team and advisors studied and worked, and our investors. See `docs/affiliations.md` before adding one |
 | `docs/` | How the hero portrait (`hero-portrait.md`), the favicon (`favicon.md`) and the affiliation logos (`affiliations.md`) were made, and how to rebuild them, and the AI Cover Compass plan, including how its art was made (`ai-cover-compass.md`) |
@@ -89,11 +89,15 @@ The only expected hits are in `the-problem` (the 2017 UK cyber-risk precedent an
 ## Briefings
 
 A briefing is a private page made for one organization, partner or client, at `/for/<id>`. The id is
-random; the page is never linked, never indexed and not in the sitemap or `llms.txt`. People reach
-it from the link we send, or by entering their work email at `/for`. The design is in
-`docs/briefings.md`, and where it stands, with what's next, in `docs/briefings-status.md`.
+random; the page is never linked, never indexed and not in the sitemap or `llms.txt`.
 
-To add one:
+There are two kinds. **Instant briefings** are built while the reader watches: they enter a work
+email at `/for`, we read their company's website, and Claude writes the page in about 10 seconds.
+How that works, its settings and what's next are in `docs/briefings-status.md`. **Hand-written
+briefings** (Corgi's) are content files in the repo, and win over an instant one for their domains.
+The original design is in `docs/briefings.md`.
+
+To add a hand-written one:
 
 1. Copy `src/content/briefings/corgi.ts` to `<slug>.ts` and rewrite it. Give it a new random `id`
    (`node -e "console.log(require('crypto').randomBytes(9).toString('base64url'))"`), the email
