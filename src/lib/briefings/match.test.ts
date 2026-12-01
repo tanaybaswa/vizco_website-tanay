@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createLimiter, domainOf, findByEmail, matchesDomain } from "./match.ts";
+import { domainOf, findByEmail, matchesDomain } from "./match.ts";
 
 const LIST = [
   { slug: "corgi", domains: ["trycorgi.com", "corgi.insure"] },
@@ -31,11 +31,4 @@ test("findByEmail returns the briefing for a known domain, or null", () => {
   assert.equal(findByEmail("someone@corgi.insure", LIST)?.slug, "corgi");
   assert.equal(findByEmail("isaak@gmail.com", LIST), null);
   assert.equal(findByEmail("not an email", LIST), null);
-});
-
-test("createLimiter allows max calls per window, then refuses until it passes", () => {
-  const over = createLimiter(3, 1000);
-  assert.deepEqual([over("ip", 0), over("ip", 10), over("ip", 20), over("ip", 30)], [false, false, false, true]);
-  assert.equal(over("other", 30), false);
-  assert.equal(over("ip", 1001), false);
 });

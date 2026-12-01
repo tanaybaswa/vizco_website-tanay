@@ -1,5 +1,5 @@
 /**
- * Where Compass votes are kept. Server only.
+ * Where Compass votes are kept, and instant briefings (src/lib/briefings/instant/store.ts). Server only.
  *
  * Production: a Redis database over Upstash's REST API. Add "Upstash for Redis" from the
  * Vercel Marketplace (free tier) and it sets the two variables read below. No package needed.
@@ -79,6 +79,8 @@ function memory(live: boolean): Store {
       }
       case "EXPIRE":
         return 1;
+      case "DEL":
+        return db.delete(k) ? 1 : 0;
       case "HINCRBY": {
         const h = hash(k);
         const n = Number(h.get(String(a[1])) ?? 0) + Number(a[2]);

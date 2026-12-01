@@ -1,6 +1,7 @@
 /**
  * Who a briefing is for: work email in, briefing out. Plain functions with no imports, so the
- * route, the registry script and `node --test` all use the same code.
+ * route, the registry script and `node --test` all use the same code. Rate limits live in
+ * src/lib/briefings/instant/store.ts, in Redis, so they hold across instances.
  */
 
 const LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -26,22 +27,4 @@ export function matchesDomain(domain: string, allowed: string[]): boolean {
 export function findByEmail<T extends { domains: string[] }>(email: string, list: T[]): T | null {
   const domain = domainOf(email);
   return domain ? (list.find((b) => matchesDomain(domain, b.domains)) ?? null) : null;
-}
-
-/**
- * A fixed-window rate limit kept in memory. On serverless it holds per instance, which is enough
- * to slow someone guessing domains; it is not a security boundary. Returns true when `key` is over.
- */
-export function createLimiter(max: number, windowMs: number) {
-  const hits = new Map<string, { start: number; n: number }>();
-  return (key: string, now = Date.now()): boolean => {
-    const h = hits.get(key);
-    if (!h || now - h.start >= windowMs) {
-      if (hits.size > 10_000) hits.clear();
-      hits.set(key, { start: now, n: 1 });
-      return false;
-    }
-    h.n += 1;
-    return h.n > max;
-  };
 }

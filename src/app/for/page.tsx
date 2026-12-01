@@ -5,15 +5,15 @@ import { Container, Label } from "@/components/ui";
 /** The way in to a briefing: unlisted, never indexed. */
 export const metadata: Metadata = {
   title: "Your briefing",
-  description: "Private briefings Vizco prepares for its partners and clients.",
+  description: "A private Vizco briefing for your company, built from its website in seconds.",
   robots: { index: false, follow: false },
 };
 
 const INSIDE = [
-  { n: "01", title: "What we see", line: "Your business, as the public record describes it, every fact cited." },
-  { n: "02", title: "The losses", line: "The AI incidents and court decisions that matter to you, from our registry." },
-  { n: "03", title: "Working together", line: "What Vizco would do, step by step, and what you'd get." },
-  { n: "04", title: "A worked sample", line: "Our evidence, on one illustrative case you can click through." },
+  { n: "01", title: "Where it could go wrong", line: "Three ways your company's AI could turn into a claim, and what today's cover tends to do." },
+  { n: "02", title: "The record", line: "Real AI incidents and court decisions from our registry, picked for you." },
+  { n: "03", title: "Working together", line: "What Vizco would do for your company, step by step." },
+  { n: "04", title: "Made for you", line: "Your company's name, brand and products throughout. Yours to send to your team." },
 ];
 
 export default function BriefingsEntry() {
@@ -24,22 +24,24 @@ export default function BriefingsEntry() {
           <div className="grid gap-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20">
             <div>
               <Label live className="anim-in">
-                Briefings &middot; By invitation
+                Briefings &middot; Alpha
               </Label>
               <h1
                 className="wipe font-display t-h1 anim-in mt-7 text-balance text-cream [&_.block-mark]:inline-block [&_.block-mark]:leading-[1.08]"
                 style={{ animationDelay: "60ms" }}
               >
-                Your <span className="block-mark">Vizco briefing.</span>
+                Your Vizco briefing, <span className="block-mark">in seconds.</span>
               </h1>
               <p className="t-lead anim-in mt-8 max-w-[34rem] text-pretty text-cream-muted" style={{ animationDelay: "140ms" }}>
-                We prepare a private briefing for each of our partners and clients. Enter your work email to open yours.
+                Enter your work email. We&apos;ll read your company&apos;s website and build a private briefing made for you, while you
+                watch.
               </p>
               <div className="anim-in" style={{ animationDelay: "220ms" }}>
                 <EmailGate />
               </div>
               <p className="mt-6 max-w-md text-[0.8125rem] leading-relaxed text-subtle">
-                We use your email only to find your briefing, and don&apos;t keep it.
+                We use your email to find your company&apos;s website and to greet you by your first name. We don&apos;t keep the address
+                itself. Pages are built automatically from public information.
               </p>
             </div>
             <aside className="anim-in self-end border-t border-cream" style={{ animationDelay: "300ms" }} aria-label="What a briefing holds">
