@@ -244,6 +244,7 @@ export default function RiskMap() {
                         id={`risk-tab-${k}`}
                         aria-selected={on}
                         aria-controls={`risk-panel-${k}`}
+                        aria-label={`${pad(k)} ${r.short}`}
                         tabIndex={on ? 0 : -1}
                         onClick={() => choose(k)}
                         onKeyDown={(e) => onKey(e, k)}
@@ -262,6 +263,28 @@ export default function RiskMap() {
                 </div>
               </div>
             </div>
+
+            {/* On a phone the names don't fit round the map, so they're listed under it by number. The map's tabs stay the way in for screen readers. */}
+            <ul aria-hidden className="mb-6 grid grid-flow-col grid-cols-2 grid-rows-6 gap-x-2 sm:hidden">
+              {RISKS.map((r, k) => {
+                const on = k === active;
+                return (
+                  <li key={r.short}>
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      onClick={() => choose(k)}
+                      className={`flex min-h-9 w-full items-center gap-2 px-2 py-1 text-left text-[0.8125rem] font-medium leading-tight tracking-[-0.01em] transition-colors duration-300 ${
+                        on ? "bg-cream text-ink" : "text-cream-muted"
+                      }`}
+                    >
+                      <span className={`font-mono text-[0.6875rem] ${on ? "text-ink/60" : "text-subtle"}`}>{pad(k)}</span>
+                      {r.short}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
 
             <div className="border-t border-line-strong pt-5" onMouseLeave={() => setRing(null)}>
               <p className="eyebrow !text-[0.625rem] text-subtle">How deep we test, from the outside in</p>
