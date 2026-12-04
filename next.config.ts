@@ -1,13 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The Compass share cards read their fonts from disk at request time.
+  outputFileTracingIncludes: {
+    "/api/compass/card": ["./src/lib/compass/fonts/**/*", "./src/lib/compass/art/**/*"],
+    "/api/compass/og": ["./src/lib/compass/fonts/**/*", "./src/lib/compass/art/**/*"],
+  },
   // The AI insurability survey is one static file, public/survey.html, served at /survey.
   // It is unlisted: not in the nav or the sitemap, and marked noindex here and in the file.
   async rewrites() {
     return [{ source: "/survey", destination: "/survey.html" }];
   },
+  // Briefings (/for) are private pages for one organization each: never indexed.
   async headers() {
-    return ["/survey", "/survey.html"].map((source) => ({
+    return ["/survey", "/survey.html", "/for", "/for/:path*", "/api/for/:path*"].map((source) => ({
       source,
       headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
     }));

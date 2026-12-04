@@ -16,7 +16,7 @@ export const DEPTH: { key: DepthKey; name: string; short: string; line: string }
 export type Exposure = {
   headline: string;
   line: string;
-  /** Its technical name, shown on the risk map. The headline and line say it in plain words. */
+  /** Its technical name, shown on the risk map and in the header menu. The headline and line say it in plain words. */
   short: string;
   /** Why it lands on the buyer. Plain consequence, no figures. */
   why: string;
